@@ -41,7 +41,9 @@ function perguntasDoUsuario():void{
       continue
     }
     
-    realizarConta(num1, num2, op)
+  //resultadoDaConta contém o resultado, ou seja o number
+  const resultadoDaConta = realizarConta(num1,num2,op)
+  mostrarResultado(resultadoDaConta)
   }
 }
 
@@ -52,32 +54,13 @@ function mostrarResultado(resultado:number): void {
   console.log('')
 }
 
-function realizarConta(num1:number,num2:number,op:Operacao):void{
+function realizarConta(num1:number,num2:number,op:Operacao):number{
   //operações
   switch(op){
-    case '+':
-      let soma = num1 + num2
-      mostrarResultado(soma)
-      break;
-    
-    case '-':
-      let subtracao = (num1 - num2)
-      mostrarResultado(subtracao)
-      break;
-
-    case '*':
-      let multiplicacao = (num1 * num2)
-      mostrarResultado(multiplicacao)
-      break;
-
-    case '/':
-      let divisao = (num1 / num2)
-      mostrarResultado(divisao)
-      break;
-
-    default:
-      console.log('Complete apenas com uma das operações acima')
-      console.log('')
-      break;
+    case '+': return num1 + num2
+    case '-': return num1 - num2
+    case '*': return num1 * num2
+    case '/': return num1 / num2
+    default: return 0;
     }
 }
