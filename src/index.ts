@@ -10,7 +10,7 @@ type Operacao = '+' | '-' | '/' | '*' | 'sair'
 //   "sair"
 // }
 
-function calcular(): boolean{
+function perguntasDoUsuario():void{
 
   while(true) {
     //perguntas
@@ -18,7 +18,7 @@ function calcular(): boolean{
 
     if(op == 'sair') {
       console.log('Encerrando o programa...')
-      return false
+      break
     }
 
     let num1:number = Number(readline.question('Digite o primeiro número: '))
@@ -32,30 +32,46 @@ function calcular(): boolean{
     let num2:number = Number(readline.question('Digite o segundo número: '))
 
     if(isNaN(num2) == true) {
-      console.log('Por favor insira apenas números')
+      console.log('Por favor insira apenas números válidos')
+      console.log('')
+      continue
+    }else if (op == '/' && num2 == 0){
+      console.log('Não é possível fazer divisão por 0(zero)')
       console.log('')
       continue
     }
     
-    //operações
-    switch(op){
+    realizarConta(num1, num2, op)
+  }
+}
+
+perguntasDoUsuario()
+
+function mostrarResultado(resultado:number): void {
+  console.log(`O resultado da conta foi -> ${resultado.toFixed(2)}`)
+  console.log('')
+}
+
+function realizarConta(num1:number,num2:number,op:Operacao):void{
+  //operações
+  switch(op){
     case '+':
       let soma = num1 + num2
       mostrarResultado(soma)
       break;
     
     case '-':
-      let subtracao = Number((num1 - num2).toFixed(2))
+      let subtracao = (num1 - num2)
       mostrarResultado(subtracao)
       break;
 
     case '*':
-      let multiplicacao = Number((num1 * num2).toFixed(2))
+      let multiplicacao = (num1 * num2)
       mostrarResultado(multiplicacao)
       break;
 
     case '/':
-      let divisao = Number((num1 / num2).toFixed(2))
+      let divisao = (num1 / num2)
       mostrarResultado(divisao)
       break;
 
@@ -64,12 +80,4 @@ function calcular(): boolean{
       console.log('')
       break;
     }
-  }
-}
-
-calcular()
-
-function mostrarResultado(resultado:number): void {
-  console.log(`O resultado da conta foi -> ${resultado}`)
-  console.log('')
 }
