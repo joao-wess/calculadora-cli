@@ -23,7 +23,7 @@ function perguntasDoUsuario():void{
 
     let num1:number = Number(readline.question('Digite o primeiro número: '))
 
-    if(isNaN(num1) == true) {
+    if(isNaN(num1)) {
       console.log('Por favor insira apenas números')
       console.log('')
       continue
@@ -31,7 +31,7 @@ function perguntasDoUsuario():void{
 
     let num2:number = Number(readline.question('Digite o segundo número: '))
 
-    if(isNaN(num2) == true) {
+    if(isNaN(num2)) {
       console.log('Por favor insira apenas números válidos')
       console.log('')
       continue
