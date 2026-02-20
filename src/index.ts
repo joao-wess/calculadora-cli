@@ -1,0 +1,60 @@
+import * as readline from 'readline-sync'
+
+type Operacao = '+' | '-' | '/' | '*' | 'sair'
+
+// const enum Operacao {
+//   "+",
+//   "-",
+//   "/",
+//   "*",
+//   "sair"
+// }
+
+function calcular(): boolean{
+
+  while(true) {
+    //perguntas
+    let op:Operacao = readline.question(('Digite a operação(+,-,*,/ ou digite "sair" para encerrar): ')) as Operacao
+    let num1:number = Number(readline.question('Digite o primeiro número: '))
+    let num2:number = Number(readline.question('Digite o segundo número: '))
+
+    //operações
+    switch(op){
+    case '+':
+      let soma = num1 + num2
+      mostrarResultado(soma)
+      break;
+    
+    case '-':
+      let subtracao = Number((num1 - num2).toFixed(2))
+      mostrarResultado(subtracao)
+      break;
+
+    case '*':
+      let multiplicacao = Number((num1 * num2).toFixed(2))
+      mostrarResultado(multiplicacao)
+      break;
+
+    case '/':
+      let divisao = Number((num1 / num2).toFixed(2))
+      mostrarResultado(divisao)
+      break;
+      
+    case 'sair':
+      console.log('Encerrado o programa...')
+      return false
+
+    default:
+      console.log('Complete apenas com uma das operações acima')
+      console.log('')
+      break;
+    }
+  }
+}
+
+calcular()
+
+function mostrarResultado(resultado:number): void {
+  console.log(`O resultado da conta foi -> ${resultado}`)
+  console.log('')
+}
