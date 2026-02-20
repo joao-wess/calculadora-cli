@@ -22,8 +22,21 @@ function calcular(): boolean{
     }
 
     let num1:number = Number(readline.question('Digite o primeiro número: '))
+
+    if(isNaN(num1) == true) {
+      console.log('Por favor insira apenas números')
+      console.log('')
+      continue
+    }
+
     let num2:number = Number(readline.question('Digite o segundo número: '))
 
+    if(isNaN(num2) == true) {
+      console.log('Por favor insira apenas números')
+      console.log('')
+      continue
+    }
+    
     //operações
     switch(op){
     case '+':
