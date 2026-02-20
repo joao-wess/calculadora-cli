@@ -15,6 +15,12 @@ function calcular(): boolean{
   while(true) {
     //perguntas
     let op:Operacao = readline.question(('Digite a operação(+,-,*,/ ou digite "sair" para encerrar): ')) as Operacao
+
+    if(op == 'sair') {
+      console.log('Encerrando o programa...')
+      return false
+    }
+
     let num1:number = Number(readline.question('Digite o primeiro número: '))
     let num2:number = Number(readline.question('Digite o segundo número: '))
 
@@ -39,10 +45,6 @@ function calcular(): boolean{
       let divisao = Number((num1 / num2).toFixed(2))
       mostrarResultado(divisao)
       break;
-      
-    case 'sair':
-      console.log('Encerrado o programa...')
-      return false
 
     default:
       console.log('Complete apenas com uma das operações acima')
