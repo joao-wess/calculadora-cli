@@ -1,27 +1,24 @@
 import * as readline from 'readline-sync'
 
 type Operacao = '+' | '-' | '/' | '*' | 'sair'
-
-// const enum Operacao {
-//   "+",
-//   "-",
-//   "/",
-//   "*",
-//   "sair"
-// }
+const operacoesValidas = ["+", "-", "/", "*", "sair"]
 
 function perguntasDoUsuario():void{
 
   while(true) {
+    const entrada = readline.question("Operacao (+, -, *, / ou 'sair'): ").toLowerCase()
+    if(!operacoesValidas.includes(entrada)) {
+      console.log('Operação inválida. \n');
+      continue;
+    };
     //perguntas
-    let op:Operacao = readline.question(('Digite a operação(+,-,*,/ ou digite "sair" para encerrar): ')) as Operacao
-
+    const op = entrada as Operacao
     if(op == 'sair') {
       console.log('Encerrando o programa...')
       break
     }
 
-    let num1:number = Number(readline.question('Digite o primeiro número: '))
+    let num1:number = readline.questionFloat('Digite o primeiro número: ')
 
     if(isNaN(num1)) {
       console.log('Por favor insira apenas números')
@@ -29,7 +26,7 @@ function perguntasDoUsuario():void{
       continue
     }
 
-    let num2:number = Number(readline.question('Digite o segundo número: '))
+    let num2:number = readline.questionFloat('Digite o segundo número: ')
 
     if(isNaN(num2)) {
       console.log('Por favor insira apenas números válidos')
