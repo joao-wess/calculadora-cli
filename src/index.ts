@@ -3,6 +3,24 @@ import * as readline from 'readline-sync'
 type Operacao = '+' | '-' | '/' | '*' | 'sair'
 const operacoesValidas = ["+", "-", "/", "*", "sair"]
 
+function realizarConta(num1:number,num2:number,op:Operacao):number{
+  //operações
+  switch(op){
+    case '+': return num1 + num2
+    case '-': return num1 - num2
+    case '*': return num1 * num2
+    case '/': 
+      if (num2 === 0) throw new Error("DIVISAO_POR_ZERO");
+      return num1 / num2;
+    default: 
+      throw new Error("OPERACAO_INVALIDA");
+    }
+}
+
+function mostrarResultado(resultado:number): void {
+  console.log(`Resultado: ${resultado.toFixed(2)}\n`)
+}
+
 function perguntasDoUsuario():void{
 
   while(true) {
@@ -18,46 +36,27 @@ function perguntasDoUsuario():void{
       break
     }
 
-    let num1:number = readline.questionFloat('Digite o primeiro número: ')
+    let num1:number = readline.questionFloat('Digite o primeiro número: ', {
+      limitMessage: 'Por favor, insira apenas números.'
+    })
 
-    if(isNaN(num1)) {
-      console.log('Por favor insira apenas números')
-      console.log('')
-      continue
-    }
 
-    let num2:number = readline.questionFloat('Digite o segundo número: ')
-
-    if(isNaN(num2)) {
-      console.log('Por favor insira apenas números válidos')
-      console.log('')
-      continue
-    }else if (op == '/' && num2 == 0){
-      console.log('Não é possível fazer divisão por 0(zero)')
-      console.log('')
-      continue
-    }
+    let num2:number = readline.questionFloat('Digite o segundo número: ',{
+    limitMessage: 'Por favor, insira apenas números'})
     
-  //resultadoDaConta contém o resultado, ou seja o number
-  const resultadoDaConta = realizarConta(num1,num2,op)
-  mostrarResultado(resultadoDaConta)
+    try {
+      //resultadoDaConta contém o resultado, ou seja o number
+      const resultadoDaConta = realizarConta(num1,num2,op)
+      mostrarResultado(resultadoDaConta)
+      
+    } catch (error: any) {
+      if(error.message === "DIVISAO_POR_ZERO"){
+        console.log('Erro: não é possível dividir por zero \n')
+      } else {
+        console.log('Erro: Operação inválida. \n')
+      }
+    }
   }
 }
 
 perguntasDoUsuario()
-
-function mostrarResultado(resultado:number): void {
-  console.log(`O resultado da conta foi -> ${resultado.toFixed(2)}`)
-  console.log('')
-}
-
-function realizarConta(num1:number,num2:number,op:Operacao):number{
-  //operações
-  switch(op){
-    case '+': return num1 + num2
-    case '-': return num1 - num2
-    case '*': return num1 * num2
-    case '/': return num1 / num2
-    default: return 0;
-    }
-}
