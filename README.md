@@ -1,18 +1,48 @@
-# CALCULADORA CLI
+# 🧮 Calculadora CLI - Nível 01
 
-E uma calculadora CLI desenvolvida para praticar fundamentos de Node.js e TypeScript.
+Primeiro passo na trilha de Skill Stacking, este projeto consiste em uma calculadora funcional operando diretamente no terminal. O foco principal foi a migração da mentalidade de script para uma estrutura de Engenharia de Software usando TypeScript.
 
-### Pré-requisitos
+## 🎯 O que o projeto resolve
 
-Deve-se ter Node.js (v18.19.1) e TypeScript (5.9.3)
+Oferece uma interface interativa via linha de comando para operações matemáticas básicas (adição, subtração, multiplicação e divisão), garantindo a integridade dos dados inseridos e tratando erros lógicos comuns.
 
-Rodar `npm install` para baixar as dependencies
+## 🛠️ Tecnologias Utilizadas
 
-### Como usar
+- **Node.js**: Ambiente de execução.
+- **TypeScript**: Tipagem estrita e segurança em tempo de desenvolvimento.
+- **Readline-sync**: Biblioteca para captura de inputs síncronos no terminal.
+- **TSX**: Execução rápida de arquivos TypeScript.
 
-Para rodar o projeto em desenvolvimento rode no terminal `npm run dev` após ter baixado as dependencias com `npm install`
+## ⚙️ Instruções de Instalação e Execução
 
-### Tecnologias
+1.  **Instalar dependências:**
 
--Node.js  
--TypeScript
+    ```bash
+    npm install
+    ```
+
+2.  **Executar o projeto em modo de desenvolvimento:**
+    ```bash
+    npm run dev
+    ```
+
+## ✨ Funcionalidades
+
+- [x] Operações básicas: `+`, `-`, `*`, `/`.
+- [x] Validação de operadores permitidos.
+- [x] Tratamento de erro para divisão por zero.
+- [x] Loop contínuo de interação até comando de saída (`sair`).
+- [x] Formatação de saída numérica (duas casas decimais).
+
+## 🧠 Aprendizados Técnicos
+
+Este nível foi fundamental para estabelecer a base de TypeScript:
+
+- **Union Types e Literal Types:** Criação do tipo `Operacao`, restringindo os comandos aceitos e evitando erros de lógica.
+- **Tipagem Estrita:** Aplicação de tipos explícitos em parâmetros e retornos de funções (`number`, `void`).
+- **Tratamento de Exceções:** Uso de blocos `try/catch` para capturar erros customizados e evitar que a aplicação quebre abruptamente.
+- **Configuração de Ambiente:** Estruturação do `package.json` com scripts de `dev`, `build` e `start`, além da gestão de `@types` como dependências de desenvolvimento.
+
+## 📊 Status do Desafio
+
+✅ Finalizado
